@@ -49,6 +49,225 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     updateHeader();
 
+    const heroSequence = document.querySelector('[data-hero-sequence]');
+    const heroStage = heroSequence?.querySelector('.hero-scroll-stage');
+    const heroSticky = heroSequence?.querySelector('.hero-sticky');
+    const heroCanvas = heroSequence?.querySelector('[data-hero-canvas]');
+
+    if (heroSequence && heroStage && heroSticky && heroCanvas) {
+        const context = heroCanvas.getContext('2d', { alpha: true });
+        const mobileSequence = window.matchMedia('(max-width: 1100px)');
+        const configs = {
+            desktop: { directory: 'desktop', frameCount: 96, eagerCount: 8 },
+            mobile: { directory: 'mobile', frameCount: 48, eagerCount: 6 }
+        };
+
+        let activeConfig = null;
+        let activeLoader = null;
+        let frames = [];
+        let frameStates = [];
+        let wantedFrame = 0;
+        let renderedFrame = -1;
+        let sectionStart = 0;
+        let scrollDistance = 1;
+        let drawFrameRequest = 0;
+        let scrollFrameRequest = 0;
+        let resizeFrameRequest = 0;
+        let generation = 0;
+
+        const frameSource = (config, index) => {
+            const number = String(index + 1).padStart(4, '0');
+            return `hero-sequence/${config.directory}/frame_${number}.webp`;
+        };
+
+        const nearestLoadedFrame = (target) => {
+            if (frames[target]) return target;
+
+            for (let distance = 1; distance < frames.length; distance += 1) {
+                const before = target - distance;
+                const after = target + distance;
+                if (before >= 0 && frames[before]) return before;
+                if (after < frames.length && frames[after]) return after;
+            }
+
+            return -1;
+        };
+
+        const renderFrame = () => {
+            drawFrameRequest = 0;
+            if (!context) return;
+
+            const availableFrame = nearestLoadedFrame(wantedFrame);
+            if (availableFrame < 0) return;
+
+            const image = frames[availableFrame];
+            const width = heroCanvas.clientWidth;
+            const height = heroCanvas.clientHeight;
+            if (!width || !height || !image?.naturalWidth || !image?.naturalHeight) return;
+
+            const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+            const drawWidth = image.naturalWidth * scale;
+            const drawHeight = image.naturalHeight * scale;
+            const offsetX = (width - drawWidth) / 2;
+            const offsetY = (height - drawHeight) / 2;
+
+            context.clearRect(0, 0, width, height);
+            context.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
+            renderedFrame = availableFrame;
+        };
+
+        const scheduleRender = () => {
+            if (drawFrameRequest) return;
+            drawFrameRequest = window.requestAnimationFrame(renderFrame);
+        };
+
+        const resizeCanvas = () => {
+            if (!context) return;
+
+            const bounds = heroCanvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const pixelWidth = Math.max(1, Math.round(bounds.width * dpr));
+            const pixelHeight = Math.max(1, Math.round(bounds.height * dpr));
+
+            if (heroCanvas.width !== pixelWidth || heroCanvas.height !== pixelHeight) {
+                heroCanvas.width = pixelWidth;
+                heroCanvas.height = pixelHeight;
+            }
+
+            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderedFrame = -1;
+            scheduleRender();
+        };
+
+        const pumpLoader = (loader) => {
+            if (loader !== activeLoader) return;
+
+            while (loader.active < loader.concurrency && loader.queue.length) {
+                const index = loader.queue.shift();
+                loader.queued.delete(index);
+                if (frameStates[index] === 'loaded' || frameStates[index] === 'loading') continue;
+
+                frameStates[index] = 'loading';
+                loader.active += 1;
+                const image = new Image();
+                image.decoding = 'async';
+                image.fetchPriority = index < activeConfig.eagerCount ? 'high' : 'low';
+
+                const finish = (loaded) => {
+                    loader.active -= 1;
+                    if (loader !== activeLoader || loader.generation !== generation) return;
+
+                    if (loaded) {
+                        frames[index] = image;
+                        frameStates[index] = 'loaded';
+                        if (index === 0) heroCanvas.classList.add('is-ready');
+                        if (index === wantedFrame || renderedFrame < 0) scheduleRender();
+                    } else {
+                        frameStates[index] = 'error';
+                    }
+
+                    pumpLoader(loader);
+                };
+
+                image.addEventListener('load', () => finish(true), { once: true });
+                image.addEventListener('error', () => finish(false), { once: true });
+                image.src = frameSource(activeConfig, index);
+            }
+        };
+
+        const prioritiseFrame = (index) => {
+            const loader = activeLoader;
+            if (!loader || frameStates[index] === 'loaded' || frameStates[index] === 'loading') return;
+
+            if (loader.queued.has(index)) {
+                const queueIndex = loader.queue.indexOf(index);
+                if (queueIndex >= 0) loader.queue.splice(queueIndex, 1);
+            }
+
+            loader.queue.unshift(index);
+            loader.queued.add(index);
+            pumpLoader(loader);
+        };
+
+        const configureSequence = () => {
+            const nextConfig = mobileSequence.matches ? configs.mobile : configs.desktop;
+            if (activeConfig === nextConfig) return;
+
+            activeConfig = nextConfig;
+            generation += 1;
+            frames = new Array(activeConfig.frameCount);
+            frameStates = new Array(activeConfig.frameCount);
+            wantedFrame = 0;
+            renderedFrame = -1;
+            heroCanvas.classList.remove('is-ready');
+
+            const allFrames = Array.from({ length: activeConfig.frameCount }, (_, index) => index);
+            const queue = reducedMotion ? [0] : allFrames;
+            activeLoader = {
+                generation,
+                queue,
+                queued: new Set(queue),
+                active: 0,
+                concurrency: reducedMotion ? 1 : 4
+            };
+
+            pumpLoader(activeLoader);
+            resizeCanvas();
+        };
+
+        const measureSequence = () => {
+            const headerHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
+            const stageBounds = heroStage.getBoundingClientRect();
+            sectionStart = window.scrollY + stageBounds.top - headerHeight;
+            scrollDistance = Math.max(1, heroStage.offsetHeight - heroSticky.offsetHeight);
+            resizeCanvas();
+        };
+
+        const updateSequence = () => {
+            scrollFrameRequest = 0;
+            if (reducedMotion || !activeConfig) return;
+
+            const progress = Math.min(1, Math.max(0, (window.scrollY - sectionStart) / scrollDistance));
+            const nextFrame = Math.round(progress * (activeConfig.frameCount - 1));
+            if (nextFrame === wantedFrame) return;
+
+            wantedFrame = nextFrame;
+            prioritiseFrame(wantedFrame);
+            prioritiseFrame(Math.min(activeConfig.frameCount - 1, wantedFrame + 1));
+            prioritiseFrame(Math.max(0, wantedFrame - 1));
+            scheduleRender();
+        };
+
+        const requestSequenceUpdate = () => {
+            if (scrollFrameRequest) return;
+            scrollFrameRequest = window.requestAnimationFrame(updateSequence);
+        };
+
+        configureSequence();
+        measureSequence();
+        updateSequence();
+
+        if (!reducedMotion) {
+            window.addEventListener('scroll', requestSequenceUpdate, { passive: true });
+        }
+
+        window.addEventListener('resize', () => {
+            if (resizeFrameRequest) return;
+            resizeFrameRequest = window.requestAnimationFrame(() => {
+                resizeFrameRequest = 0;
+                configureSequence();
+                measureSequence();
+                updateSequence();
+            });
+        }, { passive: true });
+
+        mobileSequence.addEventListener?.('change', () => {
+            configureSequence();
+            measureSequence();
+            updateSequence();
+        });
+    }
+
     document.querySelectorAll('[data-current-year]').forEach((element) => {
         element.textContent = String(new Date().getFullYear());
     });
