@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="hero-sequence/desktop/frame_0001.webp" media="(min-width: 1101px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-sequence/mobile/frame_0001.webp" media="(max-width: 1100px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles_main.css?v=20260923-tablet-hero-r37">
+    <link rel="stylesheet" href="styles_main.css?v=20261201-service-card-art-r40">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -47,13 +47,9 @@
     </header>
 
     <main id="main-content">
-        <section class="hero" id="top" data-hero-sequence>
+        <section class="hero" id="top">
             <div class="hero-scroll-stage">
                 <div class="hero-sticky">
-                    <div class="hero-sequence-visual" role="img" aria-label="Para stopniowo przechodząca od dystansu do bliskości">
-                        <canvas class="hero-sequence-canvas" data-hero-canvas aria-hidden="true"></canvas>
-                    </div>
-
                     <div class="container hero-grid">
                         <div class="hero-copy reveal">
                             <div class="hero-message">
@@ -89,7 +85,10 @@
 
                 <div class="service-grid">
                     <a class="service-card service-card--peach reveal" href="konsultacje.html">
-                        <div>
+                        <div class="service-card-art service-card-art--consultation" aria-hidden="true">
+                            <img src="Konsultacje psychologiczne.png" alt="">
+                        </div>
+                        <div class="service-card-content">
                             <p class="service-kicker">Pierwszy krok</p>
                             <h3>Konsultacja psychologiczna</h3>
                             <p>Spotkanie pomagające uporządkować sytuację, nazwać trudność i zdecydować, jaki rodzaj dalszego wsparcia będzie najlepszy.</p>
@@ -98,7 +97,10 @@
                     </a>
 
                     <a class="service-card service-card--clay reveal" href="psychoterapia.html">
-                        <div>
+                        <div class="service-card-art service-card-art--therapy" aria-hidden="true">
+                            <img src="Psychoterapia indywidualna.png" alt="">
+                        </div>
+                        <div class="service-card-content">
                             <p class="service-kicker">Dla dorosłych</p>
                             <h3>Psychoterapia indywidualna</h3>
                             <p>Głębsze rozumienie emocji, relacji i mechanizmów, które wpływają na codzienne wybory oraz poczucie własnego miejsca.</p>
@@ -106,8 +108,11 @@
                         <span class="card-link">Poznaj tę formę pracy <span aria-hidden="true">↗</span></span>
                     </a>
 
-                    <a class="service-card service-card--warm reveal" href="konsultacje_par.html">
-                        <div>
+                    <a class="service-card service-card--warm reveal" href="konsultacje_par.html" data-couple-sequence>
+                        <div class="service-card-sequence" role="img" aria-label="Para stopniowo przechodząca od dystansu do bliskości">
+                            <canvas class="couple-sequence-canvas" data-couple-canvas aria-hidden="true"></canvas>
+                        </div>
+                        <div class="service-card-content">
                             <p class="service-kicker">Dla par</p>
                             <h3>Konsultacja i terapia par</h3>
                             <p>Wsparcie w odbudowaniu dialogu, rozumieniu wzajemnych potrzeb i przechodzeniu przez kryzysy bez utraty bliskości.</p>
@@ -259,7 +264,7 @@
             <p><a class="footer-legal-link" href="polityka-prywatnosci.html">RODO</a></p>
         </div>
     </footer>
-    <script src="main.js?v=20260923-tablet-hero-r37"></script>
+    <script src="main.js?v=20261201-service-card-art-r40"></script>
     <script src="review/review-loader.js"></script>
 </body>
 </html>

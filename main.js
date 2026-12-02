@@ -49,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     updateHeader();
 
-    const heroSequence = document.querySelector('[data-hero-sequence]');
-    const heroStage = heroSequence?.querySelector('.hero-scroll-stage');
-    const heroSticky = heroSequence?.querySelector('.hero-sticky');
-    const heroCanvas = heroSequence?.querySelector('[data-hero-canvas]');
+    const heroSequence = document.querySelector('[data-couple-sequence]');
+    const heroStage = heroSequence;
+    const heroSticky = heroSequence;
+    const heroCanvas = heroSequence?.querySelector('[data-couple-canvas]');
 
     if (heroSequence && heroStage && heroSticky && heroCanvas) {
         const context = heroCanvas.getContext('2d', { alpha: true });
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const height = heroCanvas.clientHeight;
             if (!width || !height || !image?.naturalWidth || !image?.naturalHeight) return;
 
-            const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+            const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
             const drawWidth = image.naturalWidth * scale;
             const drawHeight = image.naturalHeight * scale;
             const offsetX = (width - drawWidth) / 2;
@@ -216,10 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const measureSequence = () => {
-            const headerHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
-            const stageBounds = heroStage.getBoundingClientRect();
-            sectionStart = window.scrollY + stageBounds.top - headerHeight;
-            scrollDistance = Math.max(1, heroStage.offsetHeight - heroSticky.offsetHeight);
             resizeCanvas();
         };
 
@@ -227,7 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollFrameRequest = 0;
             if (reducedMotion || !activeConfig) return;
 
-            const progress = Math.min(1, Math.max(0, (window.scrollY - sectionStart) / scrollDistance));
+            const bounds = heroStage.getBoundingClientRect();
+            const progress = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
             const nextFrame = Math.round(progress * (activeConfig.frameCount - 1));
             if (nextFrame === wantedFrame) return;
 
@@ -249,6 +246,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!reducedMotion) {
             window.addEventListener('scroll', requestSequenceUpdate, { passive: true });
+            heroSequence.addEventListener('pointermove', (event) => {
+                const bounds = heroSequence.getBoundingClientRect();
+                const progress = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+                wantedFrame = Math.round(progress * (activeConfig.frameCount - 1));
+                prioritiseFrame(wantedFrame);
+                scheduleRender();
+            });
+            heroSequence.addEventListener('pointerleave', requestSequenceUpdate);
         }
 
         window.addEventListener('resize', () => {
