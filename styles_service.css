@@ -221,6 +221,47 @@
     line-height: 0.95;
 }
 
+/* Individual therapy: the supplied portrait is the complete visual, not a decorative orb. */
+.service-orb--self {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    filter: none;
+}
+
+.service-orb--self:hover {
+    filter: none;
+}
+
+.service-orb--self::after {
+    display: none;
+}
+
+.service-orb--self::before {
+    display: none;
+}
+
+.service-orb--self > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    filter: drop-shadow(0 32px 72px rgba(111, 63, 43, 0.13));
+    transform: none;
+}
+
+.service-orb--self .service-orb-copy {
+    top: 29%;
+    right: 4%;
+    bottom: auto;
+    width: 30%;
+    color: #553b30;
+    font-size: clamp(27px, 2.45vw, 38px);
+    line-height: 1;
+}
+
 .service-intro {
     padding: 100px 0;
     background: var(--service-pale);
@@ -583,6 +624,14 @@
         width: 76%;
     }
 
+    .service-orb--self .service-orb-copy {
+        top: 31%;
+        right: 4%;
+        width: 29%;
+        font-size: clamp(21px, 3vw, 27px);
+        line-height: 1;
+    }
+
     .service-intro-grid {
         gap: 24px;
     }
@@ -657,6 +706,20 @@
         bottom: 19%;
         width: 55%;
         font-size: 38px;
+    }
+
+    .service-orb--self .service-orb-copy {
+        top: 31%;
+        right: 3%;
+        bottom: auto;
+        width: 31%;
+        font-size: clamp(18px, 4.7vw, 21px);
+        line-height: 1.02;
+    }
+
+    .service-orb.service-orb--self {
+        right: -4%;
+        width: 100%;
     }
 
     .service-intro {

@@ -135,6 +135,18 @@
         const frame = document.querySelector('iframe');
         const status = document.querySelector('[data-status]');
         const buttons = [...document.querySelectorAll('button[data-width]')];
+        const previewPages = new Set([
+            'index.html',
+            'psychoterapia.html',
+            'konsultacje.html',
+            'konsultacje_par.html'
+        ]);
+        const requestedPage = new URLSearchParams(window.location.search).get('page');
+
+        if (requestedPage && previewPages.has(requestedPage)) {
+            frame.src = `${requestedPage}?v=20261202-desktop-preview-r43`;
+            frame.title = `${requestedPage.replace('.html', '')} desktop preview`;
+        }
 
         let desktopWidth = 1920;
         let desktopHeight = 1080;
