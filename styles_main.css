@@ -3097,3 +3097,525 @@ h2 em {
         display: block;
     }
 }
+
+/* Premium visual system — Psycholistica */
+:root {
+    --ivory: #f5efe7;
+    --paper: #fcfaf7;
+    --sand: #e9ddcf;
+    --blush: #dfb19a;
+    --terracotta: #b85f43;
+    --terracotta-dark: #934832;
+    --orange: #ef8f38;
+    --espresso: #2c201a;
+    --brown: #674c3d;
+    --muted: #6f625a;
+    --line: rgba(44, 32, 26, 0.16);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --shadow: none;
+}
+
+body {
+    font-size: 17px;
+}
+
+.container {
+    width: min(calc(100% - 112px), 1480px);
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -0.02em;
+}
+
+.eyebrow {
+    margin-bottom: 20px;
+    color: var(--terracotta-dark);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    text-transform: none;
+}
+
+.button {
+    border-radius: 6px;
+}
+
+.header-cta {
+    gap: 10px;
+}
+
+.header-cta::before {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 68% 27%, #fff0bd 0%, #f4ad3e 28%, #ef7c4e 61%, #d99180 100%);
+    content: '';
+}
+
+.ambient-orb {
+    display: none !important;
+}
+
+/* Hero: the supplied image is the single defining visual moment. */
+.hero-sticky {
+    min-height: 680px;
+    background:
+        linear-gradient(90deg, rgba(28, 19, 15, 0.72) 0%, rgba(35, 23, 18, 0.5) 34%, rgba(36, 24, 19, 0.1) 66%, rgba(27, 18, 14, 0.16) 100%),
+        linear-gradient(0deg, rgba(30, 20, 15, 0.48) 0%, transparent 52%),
+        url('main.png') center 12% / cover no-repeat;
+}
+
+.hero-sticky::after {
+    display: block;
+    background: linear-gradient(180deg, rgba(20, 14, 11, 0.05), transparent 50%, rgba(24, 16, 12, 0.22));
+}
+
+.hero-grid {
+    justify-items: start;
+}
+
+@media (min-width: 1101px) {
+    .hero-copy {
+        left: auto;
+        width: min(39vw, 680px);
+        margin-right: auto;
+        margin-left: 0;
+    }
+}
+
+.hero h1 {
+    max-width: 680px;
+    color: #fffaf5;
+    font-size: clamp(44px, 3.2vw, 62px);
+    font-style: normal;
+    line-height: 1.01;
+    text-shadow: 0 2px 24px rgba(20, 12, 9, 0.3);
+}
+
+.hero-author {
+    color: rgba(255, 250, 245, 0.78);
+    font-size: 13px;
+    letter-spacing: 0.025em;
+}
+
+.hero-lead {
+    max-width: 660px;
+    color: rgba(255, 250, 245, 0.9);
+    font-size: 16px;
+    line-height: 1.65;
+    text-shadow: 0 1px 18px rgba(20, 12, 9, 0.22);
+}
+
+.hero-inline-cta {
+    margin-left: 0.35em;
+    padding: 0.12em 0.42em 0.16em;
+    border-color: rgba(255, 250, 245, 0.72);
+    border-radius: 4px;
+    color: #fffaf5;
+}
+
+.hero-inline-cta:hover,
+.hero-inline-cta:focus-visible {
+    border-color: #fffaf5;
+    background: rgba(255, 250, 245, 0.14);
+    color: #fff;
+}
+
+.trust-strip {
+    background: var(--paper);
+}
+
+.trust-grid span {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    text-transform: none;
+}
+
+/* Services: editorial images remain; generic card effects do not. */
+.service-grid {
+    gap: 24px;
+}
+
+.service-card {
+    border-color: rgba(44, 32, 26, 0.18);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+    transition: border-color 0.25s ease;
+}
+
+.service-card::before {
+    display: none;
+}
+
+.service-card:hover {
+    border-color: rgba(44, 32, 26, 0.38);
+    box-shadow: none;
+    transform: none;
+}
+
+.service-card-art img {
+    opacity: 0.72;
+    transition: opacity 0.45s ease, transform 0.7s ease;
+}
+
+.service-card--peach:hover .service-card-art img,
+.service-card--clay:hover .service-card-art img {
+    opacity: 0.82;
+    transform: scale(1.055);
+}
+
+.service-kicker {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    text-transform: none;
+}
+
+.service-card h3 {
+    font-size: clamp(34px, 2.8vw, 46px);
+}
+
+.service-card p:not(.service-kicker) {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.card-link {
+    font-size: 12px;
+    letter-spacing: 0.035em;
+    text-transform: none;
+}
+
+.card-link span[aria-hidden],
+.additional-links a > span:last-child,
+.text-link span[aria-hidden] {
+    display: none;
+}
+
+.additional-links a {
+    transition: color 0.2s ease;
+}
+
+.additional-links a:hover {
+    padding-left: 0;
+}
+
+/* Approach: one sun, three principles. */
+.approach {
+    background: #ead9ca;
+}
+
+.approach-orb {
+    background: radial-gradient(circle at 68% 27%, #fff0bd 0%, #f4ad3e 28%, #ef7c4e 61%, #d99180 100%);
+    box-shadow: none;
+    opacity: 0.78;
+}
+
+.approach-item {
+    grid-template-columns: 44px 1fr;
+    gap: 30px;
+}
+
+.approach-item > .sun-step {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 68% 27%, #fff0bd 0%, #f4ad3e 28%, #ef7c4e 61%, #d99180 100%);
+    box-shadow: 0 8px 22px rgba(184, 95, 67, 0.16);
+}
+
+.approach-item h3 {
+    font-size: clamp(31px, 2.4vw, 39px);
+}
+
+.approach-item p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Therapist: natural portrait and fewer, stronger facts. */
+.therapist-portrait {
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    box-shadow: none;
+    filter: sepia(0.18) saturate(0.9) contrast(0.98);
+    opacity: 1;
+    object-position: 42% center;
+}
+
+.therapist-role {
+    font-size: 13px;
+    letter-spacing: 0.025em;
+    text-transform: none;
+}
+
+.therapist-lead {
+    font-size: 20px;
+    line-height: 1.62;
+}
+
+.therapist-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.therapist-facts span {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    text-transform: none;
+}
+
+/* Process: a real sequence, expressed as a line rather than a card kit. */
+.process {
+    background: #f0e3d8;
+}
+
+.process-grid {
+    gap: 0;
+    border-top: 1px solid rgba(44, 32, 26, 0.24);
+}
+
+.process-grid li,
+.process-grid li:nth-child(2),
+.process-grid li:nth-child(3) {
+    min-height: 280px;
+    padding: 38px 38px 16px;
+    border: 0;
+    border-right: 1px solid rgba(44, 32, 26, 0.18);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--brown);
+    transition: background-color 0.25s ease;
+}
+
+.process-grid li:last-child {
+    border-right: 0;
+}
+
+.process-grid li:hover {
+    border-color: rgba(44, 32, 26, 0.18);
+    background: rgba(252, 250, 247, 0.32);
+    box-shadow: none;
+    transform: none;
+}
+
+.process-grid li > span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 68px;
+    font-size: 20px;
+    font-style: normal;
+}
+
+.process-grid li > span::before {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 68% 27%, #fff0bd 0%, #f4ad3e 28%, #ef7c4e 61%, #d99180 100%);
+    content: '';
+}
+
+.process-grid li:nth-child(3) > span,
+.process-grid li:nth-child(3) p,
+.process-grid p {
+    color: var(--muted);
+}
+
+.process-grid p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Office: the image is architectural, never circular. */
+.office-media {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.office-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+.office-copy > p:not(.eyebrow) {
+    font-size: 17px;
+}
+
+/* Contact: map and information, without a decorative card shell. */
+.contact {
+    background: var(--ivory);
+}
+
+.contact-layout {
+    border-color: rgba(44, 32, 26, 0.18);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: none;
+}
+
+.contact-content::after {
+    display: none;
+}
+
+.contact-copy .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-copy .eyebrow::before {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 68% 27%, #fff0bd 0%, #f4ad3e 28%, #ef7c4e 61%, #d99180 100%);
+    content: '';
+}
+
+.contact-map {
+    background: #eee1d4;
+}
+
+.contact-map iframe {
+    border-radius: 10px;
+}
+
+/* Motion is reserved for direct interaction and the couple sequence. */
+.js .reveal,
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+@media (max-width: 1100px) {
+    .container {
+        width: min(calc(100% - 48px), 900px);
+    }
+
+    .hero-copy,
+    .hero-grid.container {
+        width: min(calc(100% - 48px), 900px);
+    }
+
+    .hero-copy {
+        margin: 0;
+        padding: 34px 0 38px;
+    }
+
+    .hero-message {
+        width: min(100%, 620px);
+        margin: auto 0 24px;
+    }
+
+    .hero-lead {
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-sticky {
+        min-height: 680px;
+        background:
+            linear-gradient(90deg, rgba(28, 19, 15, 0.66), rgba(32, 21, 17, 0.22)),
+            linear-gradient(0deg, rgba(29, 19, 14, 0.56), transparent 62%),
+            url('main.png') 55% 8% / cover no-repeat;
+    }
+
+    .hero-sticky::after {
+        display: block;
+    }
+
+    .hero h1 {
+        max-width: 620px;
+        font-size: clamp(38px, 6.4vw, 54px);
+    }
+
+    .therapist-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .process-grid li,
+    .process-grid li:nth-child(2),
+    .process-grid li:nth-child(3) {
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid rgba(44, 32, 26, 0.18);
+    }
+
+    .process-grid li:last-child {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 620px) {
+    .container,
+    .hero-copy,
+    .hero-grid.container {
+        width: min(calc(100% - 32px), 560px);
+    }
+
+    .hero-sticky {
+        height: calc(100svh - var(--header-height));
+        min-height: 640px;
+        background-position: 56% top;
+    }
+
+    .hero-copy {
+        padding: 22px 0 26px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 10.2vw, 45px);
+    }
+
+    .hero-lead {
+        font-size: 15px;
+    }
+
+    .hero-inline-cta {
+        display: inline-block;
+        margin: 10px 0 0;
+    }
+
+    .service-card {
+        border-radius: 16px;
+    }
+
+    .therapist-portrait {
+        aspect-ratio: 4 / 5;
+        border-radius: 12px;
+    }
+
+    .therapist-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .therapist-facts > * + *::before {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        width: 100%;
+        height: 1px;
+    }
+
+    .office-media,
+    .contact-layout {
+        border-radius: 12px;
+    }
+}
